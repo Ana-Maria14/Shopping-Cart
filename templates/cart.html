@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Coșul meu - Soft Style{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 fw-light text-center">Coșul meu de cumpărături</h1>
+    
+    {% if cart_items %}
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Lista produselor din coș -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    {% for item in cart_items %}
+                    <div class="row mb-4">
+                        <div class="col-md-2">
+                            <img src="{{ url_for('static', filename='img/' + item.product.image) }}" 
+                                 class="img-fluid rounded" alt="{{ item.product.name }}">
+                        </div>
+                        <div class="col-md-5">
+                            <h5 class="fw-normal">{{ item.product.name }}</h5>
+                            <p class="text-muted small mb-0">
+                                {% if item.product.colors|length > 0 %}
+                                Culoare: {{ item.product.colors[0] }}
+                                {% endif %}
+                            </p>
+                            <p class="text-muted small">
+                                <strong>Mărime: {{ item.size }}</strong>
+                            </p>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <p class="fw-bold">{{ "%.2f"|format(item.product.price) }} lei</p>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <div class="quantity">
+                                <span class="d-block">Cantitate:</span>
+                                <span class="fw-bold">{{ item.quantity }}</span>
+                            </div>
+                        </div>
+                        <div class="col-md-1 text-end">
+                            <a href="{{ url_for('remove_from_cart', id=item.cart_item_id) }}" class="btn btn-sm text-danger">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% if not loop.last %}
+                    <hr class="my-3">
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <!-- Butoane de acțiune -->
+            <div class="d-flex justify-content-between mb-4">
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i> Continuă cumpărăturile
+                </a>
+                <a href="{{ url_for('checkout') }}" class="btn btn-primary">
+                    Finalizează comanda <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Sumar comandă -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 fw-light">Sumar comandă</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal ({{ cart_items|length }} produse)</span>
+                        <span>{{ "%.2f"|format(total) }} lei</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Livrare</span>
+                        <span>19.99 lei</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="fw-bold">Total</span>
+                        <span class="fw-bold text-primary">{{ "%.2f"|format(total + 19.99) }} lei</span>
+                    </div>
+                    
+                    <a href="{{ url_for('checkout') }}" class="btn btn-primary w-100">
+                        Finalizează comanda
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="mb-4">
+            <i class="fas fa-shopping-bag fa-4x text-muted"></i>
+        </div>
+        <h3 class="fw-light">Coșul tău este gol</h3>
+        <p class="text-muted">Adaugă produse din colecția noastră pentru a începe cumpărăturile.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary mt-3">
+            <i class="fas fa-arrow-left me-2"></i> Înapoi la magazin
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

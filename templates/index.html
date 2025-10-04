@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}Soft Style - Colecții de haine{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Banner principal -->
+    <div class="p-4 p-md-5 mb-4 text-white rounded bg-primary">
+        <div class="row">
+            <div class="col-md-8 px-0">
+                <h1 class="display-4 fw-bold">Descoperiți noua colecție</h1>
+                <p class="lead my-3">Bun venit la SoftStyle - unde confortul întâlnește eleganța. Explorați cele mai noi piese vestimentare pentru toate ocaziile.</p>
+                <p class="lead mb-0"><a href="#products" class="btn btn-light fw-bold">Explorează colecția</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Secțiunea de produse -->
+    <h2 class="mb-4 text-center fw-light" id="products">Colecția noastră</h2>
+    
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for product in products %}
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm product-card">
+                <div class="product-image-container">
+                    <img src="{{ url_for('static', filename='img/' + product.image) }}" class="card-img-top" alt="{{ product.name }}">
+                    <div class="product-overlay">
+                        <form action="{{ url_for('add_to_cart') }}" method="GET" class="d-flex flex-column gap-2 w-100">
+                            <input type="hidden" name="id" value="{{ product.id }}">
+                            <select name="size" class="form-select form-select-sm mb-2" required>
+                                <option value="">Selectează mărimea</option>
+                                {% for size in product.sizes %}
+                                <option value="{{ size }}">{{ size }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">
+                                <i class="fas fa-shopping-bag me-1"></i> Adaugă în coș
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted small">{{ product.description|truncate(100) }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="fw-bold text-primary">{{ "%.2f"|format(product.price) }} lei</span>
+                        <div class="size-options small">
+                            {% for size in product.sizes[:3] %}
+                            <span class="badge bg-light text-dark me-1">{{ size }}</span>
+                            {% endfor %}
+                            {% if product.sizes|length > 3 %}
+                            <span class="badge bg-light text-dark">+{{ product.sizes|length - 3 }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Categorii de produse - secțiune opțională -->
+    <div class="mt-5 mb-4">
+        <h3 class="text-center fw-light mb-4">Categorii populare</h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card bg-light border-0 category-card">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-tshirt mb-3 fa-2x text-primary"></i>
+                        <h4 class="fw-light">Bluze & Tricouri</h4>
+                        <p class="small text-muted">Materiale ușoare și confortabile pentru orice anotimp</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light border-0 category-card">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-female mb-3 fa-2x text-primary"></i>
+                        <h4 class="fw-light">Rochii & Fuste</h4>
+                        <p class="small text-muted">Eleganță și stil pentru orice ocazie</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-light border-0 category-card">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-socks mb-3 fa-2x text-primary"></i>
+                        <h4 class="fw-light">Accesorii</h4>
+                        <p class="small text-muted">Detaliile care completează perfect orice ținută</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center my-5 p-4 bg-light rounded">
+        <h3 class="fw-light">Te-ai înscris la newsletter?</h3>
+        <p class="text-muted">Primește cele mai noi oferte și informații despre colecțiile viitoare.</p>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="input-group mb-3">
+                    <input type="email" class="form-control" placeholder="Adresa ta de email">
+                    <button class="btn btn-primary" type="button">Abonează-te</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Stiluri suplimentare pentru pagina de produse */
+    .product-card {
+        transition: transform 0.3s ease;
+    }
+    
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .product-image-container {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .product-overlay {
+        position: absolute;
+        bottom: -100px; /* Modificat pentru a include dropdown-ul de mărime */
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 10px;
+        transition: bottom 0.3s ease;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .product-card:hover .product-overlay {
+        bottom: 0;
+    }
+    
+    .category-card {
+        transition: transform 0.3s ease;
+    }
+    
+    .category-card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+{% endblock %}

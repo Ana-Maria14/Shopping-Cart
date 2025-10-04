@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - Soft Style{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 fw-light text-center">Contactează-ne</h1>
+    
+    <div class="row">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-light mb-4">Trimite-ne un mesaj</h5>
+                    
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nume</label>
+                            <input type="text" class="form-control" id="name" placeholder="Nume și prenume">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="email@exemplu.com">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subiect</label>
+                            <input type="text" class="form-control" id="subject" placeholder="Motivul contactării">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Mesaj</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="Scrie mesajul tău aici..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Trimite mesajul</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="fw-light mb-3">Informații de contact</h5>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="fw-normal">Adresă</h6>
+                            <p class="text-muted mb-0">Strada Exemplu 123, Sector X<br>București, România</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-phone text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="fw-normal">Telefon</h6>
+                            <p class="text-muted mb-0">+40 123 456 789</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-3">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-envelope text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="fw-normal">Email</h6>
+                            <p class="text-muted mb-0">contact@softstyle.ro<br>support@softstyle.ro</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-clock text-primary"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h6 class="fw-normal">Program</h6>
+                            <p class="text-muted mb-0">Luni - Vineri: 09:00 - 18:00<br>Sâmbătă: 10:00 - 15:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="fw-light mb-3">Urmărește-ne</h5>
+                    
+                    <div class="d-flex flex-wrap">
+                        <a href="#" class="btn btn-outline-primary me-2 mb-2">
+                            <i class="fab fa-facebook-f me-2"></i> Facebook
+                        </a>
+                        <a href="#" class="btn btn-outline-danger me-2 mb-2">
+                            <i class="fab fa-instagram me-2"></i> Instagram
+                        </a>
+                        <a href="#" class="btn btn-outline-danger me-2 mb-2">
+                            <i class="fab fa-pinterest me-2"></i> Pinterest
+                        </a>
+                        <a href="#" class="btn btn-outline-primary mb-2">
+                            <i class="fab fa-linkedin-in me-2"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Hartă (falsă) -->
+    <div class="mt-5">
+        <div class="ratio ratio-21x9 shadow-sm">
+            <div class="bg-light d-flex justify-content-center align-items-center">
+                <div class="text-center">
+                    <i class="fas fa-map-marked-alt fa-3x text-primary mb-3"></i>
+                    <h5 class="fw-light">Hartă locație</h5>
+                    <p class="text-muted">(Ar fi afișată harta reală aici)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

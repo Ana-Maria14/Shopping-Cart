@@ -1,0 +1,22 @@
+{
+    "id": "b7ea54fd-2e34-4d58-a3c2-cb8f6b63eef5",
+    "date": "2025-05-16 14:29:11",
+    "customer": {
+        "full_name": "ana",
+        "email": "admin@example.com",
+        "phone": "0783626310",
+        "address": "blah blah",
+        "payment_method": "cash"
+    },
+    "items": [
+        {
+            "id": "2",
+            "name": "Rochie vaporoas\u0103 cu imprimeu floral",
+            "price": 199.99,
+            "size": "L",
+            "quantity": 1,
+            "item_total": 199.99
+        }
+    ],
+    "total": 199.99
+}

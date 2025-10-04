@@ -1,0 +1,175 @@
+/* Stiluri personalizate pentru magazinul SoftStyle */
+
+/* Culori personalizate și variabile */
+:root {
+    --primary-color: #9D8189;  /* Culoare primară soft - roz prăfuit */
+    --secondary-color: #F2D0C2; /* Culoare secundară - bej deschis */
+    --accent-color: #EFD9D1;    /* Accent - roz pal */
+    --light-color: #F8F9FA;     /* Culoare deschisă - aproape alb */
+    --dark-color: #343A40;      /* Culoare închisă - gri închis */
+    --text-color: #5D5C61;      /* Culoare text - gri mediu */
+}
+
+/* Resetare culori Bootstrap */
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+    background-color: #876E76 !important;
+    border-color: #876E76 !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+/* Stiluri generale */
+body {
+    font-family: 'Nunito', sans-serif;
+    color: var(--text-color);
+    background-color: #FAFAFA;
+}
+
+/* Navbar */
+.navbar {
+    background-color: white;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+}
+
+.nav-link {
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.nav-link.active {
+    color: var(--primary-color) !important;
+    font-weight: 600;
+}
+
+/* Card produse */
+.card {
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.card-img-top {
+    height: 320px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background-color: var(--light-color);
+}
+
+/* Pagina de produse */
+.product-overlay {
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Butoane */
+.btn {
+    border-radius: 2px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.75rem;
+}
+
+/* Formular */
+.form-control, .form-select {
+    border-radius: 2px;
+    padding: 0.6rem 1rem;
+    border-color: #EAEAEA;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(157, 129, 137, 0.25);
+}
+
+/* Badges */
+.badge {
+    font-weight: 500;
+    border-radius: 2px;
+}
+
+/* Hover efecte */
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Animații */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 220px;
+    }
+}
+
+/* Flexbox ajustare */
+.d-flex {
+    display: flex !important;
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+}
+
+.align-items-center {
+    align-items: center !important;
+}
+
+/* Fonturi specifice */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Card shadows */
+.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Hover pentru card-uri */
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}

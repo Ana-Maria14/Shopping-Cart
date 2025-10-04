@@ -1,0 +1,21 @@
+{
+    "id": "54c0ee81-1ab5-4a4f-ae69-f46d8a559432",
+    "date": "2025-05-16 13:41:37",
+    "customer": {
+        "full_name": "ana",
+        "email": "admin@example.com",
+        "phone": "0783626310",
+        "address": "blah blah",
+        "payment_method": "card"
+    },
+    "items": [
+        {
+            "id": "1",
+            "name": "Pulover cu guler \u00eenalt",
+            "price": 149.99,
+            "quantity": 1,
+            "item_total": 149.99
+        }
+    ],
+    "total": 149.99
+}

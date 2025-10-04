@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Finalizare comandă - Soft Style{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4 fw-light text-center">Finalizare comandă</h1>
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Formular pentru datele clientului -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 fw-light">Informații pentru livrare</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('checkout') }}">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="full_name" class="form-label">Nume complet <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Nume și prenume" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="email@exemplu.com" required>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Telefon <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="07xx xxx xxx" required>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label for="address" class="form-label">Adresa de livrare <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="address" name="address" rows="3" placeholder="Adresă completă, inclusiv județ și cod poștal" required></textarea>
+                            </div>
+                            
+                            <div class="col-12">
+                                <label class="form-label">Metodă de plată <span class="text-danger">*</span></label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="payment_method" id="card" value="card" checked>
+                                    <label class="form-check-label" for="card">
+                                        <i class="far fa-credit-card me-2"></i> Card bancar
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="payment_method" id="bank_transfer" value="bank_transfer">
+                                    <label class="form-check-label" for="bank_transfer">
+                                        <i class="fas fa-university me-2"></i> Transfer bancar
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="payment_method" id="cash" value="cash">
+                                    <label class="form-check-label" for="cash">
+                                        <i class="fas fa-money-bill-wave me-2"></i> Numerar la livrare
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="col-12 mt-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        Am citit și sunt de acord cu <a href="#">termenii și condițiile</a>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                Plasează comanda
+                            </button>
+                            <a href="{{ url_for('cart') }}" class="btn btn-outline-secondary">
+                                Înapoi la coș
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sumar comandă -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0 fw-light">Sumar comandă</h5>
+                </div>
+                <div class="card-body">
+                    <div class="product-list">
+                        {% for item in cart_items %}
+                        <div class="d-flex justify-content-between mb-2">
+                            <div>
+                                <span class="d-block">{{ item.product.name }}</span>
+                                <small class="text-muted">{{ item.quantity }} x {{ "%.2f"|format(item.product.price) }} lei</small>
+                                <small class="d-block text-muted">Mărime: {{ item.size }}</small>
+                            </div>
+                            <span>{{ "%.2f"|format(item.item_total) }} lei</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal</span>
+                        <span>{{ "%.2f"|format(total) }} lei</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Livrare</span>
+                        <span>19.99 lei</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="fw-bold">Total</span>
+                        <span class="fw-bold text-primary">{{ "%.2f"|format(total + 19.99) }} lei</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card securitate -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-shield-alt text-primary me-2"></i>
+                        <h6 class="mb-0 fw-normal">Plată sigură</h6>
+                    </div>
+                    <p class="small text-muted mb-0">Toate plățile sunt procesate prin canale securizate.</p>
+                    
+                    <hr>
+                    
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-truck text-primary me-2"></i>
+                        <h6 class="mb-0 fw-normal">Livrare rapidă</h6>
+                    </div>
+                    <p class="small text-muted mb-0">Livrare în 1-3 zile lucrătoare în toată țara.</p>
+                    
+                    <hr>
+                    
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="fas fa-undo text-primary me-2"></i>
+                        <h6 class="mb-0 fw-normal">Retur gratuit în 30 de zile</h6>
+                    </div>
+                    <p class="small text-muted mb-0">Dacă nu ești mulțumit, poți returna produsele.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
